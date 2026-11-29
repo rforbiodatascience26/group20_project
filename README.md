@@ -2,6 +2,16 @@
 
 ## Contributions
 
+Dimitra Rigani sxxxx:
+
+Eduardo Castro sxxxx:
+
+Joana Andrade sxxxx:
+
+Leonor Ribeiro s263488: Data Preparation and PCA plot
+
+Maria Skompri s263506: Descriptive analysis of gene expression/ Descriptive plot
+
 ## Data retrieval instructions
 
 In every .qmd file, we have programatical retrieval of the data directly from the source.
