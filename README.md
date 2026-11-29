@@ -2,15 +2,15 @@
 
 ## Contributions
 
-Name sxxxx :
+Dimitra Rigani sxxxx:
 
-Name sxxxx:
+Eduardo Castro sxxxx:
 
-Name sxxxx:
+Joana Andrade sxxxx:
 
-Name sxxxx:
+Leonor Ribeiro s263488: Data Preparation and PCA plot
 
-Name sxxxx:
+Maria Skompri sxxxx:
 
 ## Data retrieval instructions
 
