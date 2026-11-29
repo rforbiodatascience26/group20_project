@@ -385,6 +385,7 @@
       margin-right: 0; 
     }
   </style>
+  <link href="presentation_files/libs/table1-1.0/table1_defaults.css" rel="stylesheet">
   <style>
   /* Background colour */
   .reveal {
@@ -497,14 +498,14 @@ Group 20
 <pre><code># A tibble: 8 × 13
   sample_id donor condition replicate condition_name SL1344_infection
   &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;           
-1 iicq_B    iicq  B                 1 IFNg           control         
-2 guss_C    guss  C                 1 SL1344         infected        
-3 uimo_D    uimo  D                 1 IFNg_SL1344    infected        
-4 fikt_D    fikt  D                 1 IFNg_SL1344    infected        
-5 oarz_D_2  oarz  D                 2 IFNg_SL1344    infected        
-6 veqz_B    veqz  B                 1 IFNg           control         
-7 pelm_C    pelm  C                 1 SL1344         infected        
-8 giuo_C    giuo  C                 1 SL1344         infected        
+1 yuze_C    yuze  C                 1 SL1344         infected        
+2 liun_C    liun  C                 1 SL1344         infected        
+3 huls_C    huls  C                 1 SL1344         infected        
+4 kuxp_A    kuxp  A                 1 naive          control         
+5 iill_B    iill  B                 1 IFNg           control         
+6 hehd_D    hehd  D                 1 IFNg_SL1344    infected        
+7 sukz_B    sukz  B                 1 IFNg           control         
+8 qimz_D    qimz  D                 1 IFNg_SL1344    infected        
 # ℹ 7 more variables: IFNg_status &lt;chr&gt;, received_as &lt;chr&gt;, mean_purity &lt;dbl&gt;,
 #   max_purity &lt;dbl&gt;, sex &lt;chr&gt;, rna_concentration &lt;chr&gt;, purity_bins &lt;chr&gt;</code></pre>
 </div>
@@ -613,6 +614,166 @@ Group 20
 </section>
 <section id="augment-data" class="slide level2">
 <h2>Augment Data</h2>
+</section>
+<section id="descriptive-analysis-cohort-after-cleaning" class="slide level2">
+<h2>Descriptive Analysis: Cohort after cleaning</h2>
+<div class="cell">
+<style type="text/css">
+.reveal .Rtable1 table {
+  font-size: 19px !important;
+  width: 830px !important;
+}
+.reveal .Rtable1 td, .reveal .Rtable1 th {
+  padding: 6px 8px !important;
+}
+</style>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="Rtable1">
+<table class="Rtable1 caption-top" style="width:100%;" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
+<th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">IFNg<br>
+<span class="stratn">(N=80)</span></span></th>
+<th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">IFNg_SL1344<br>
+<span class="stratn">(N=80)</span></span></th>
+<th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">naive<br>
+<span class="stratn">(N=80)</span></span></th>
+<th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">SL1344<br>
+<span class="stratn">(N=80)</span></span></th>
+<th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
+<span class="stratn">(N=320)</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="rowlabel firstrow"><span class="varlabel">sex</span></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+</tr>
+<tr class="even">
+<td class="rowlabel">female</td>
+<td>42 (52.5%)</td>
+<td>42 (52.5%)</td>
+<td>42 (52.5%)</td>
+<td>42 (52.5%)</td>
+<td>168 (52.5%)</td>
+</tr>
+<tr class="odd">
+<td class="rowlabel lastrow">male</td>
+<td class="lastrow">38 (47.5%)</td>
+<td class="lastrow">38 (47.5%)</td>
+<td class="lastrow">38 (47.5%)</td>
+<td class="lastrow">38 (47.5%)</td>
+<td class="lastrow">152 (47.5%)</td>
+</tr>
+<tr class="even">
+<td class="rowlabel firstrow"><span class="varlabel">received_as</span></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+</tr>
+<tr class="odd">
+<td class="rowlabel">alive</td>
+<td>28 (35.0%)</td>
+<td>28 (35.0%)</td>
+<td>28 (35.0%)</td>
+<td>28 (35.0%)</td>
+<td>112 (35.0%)</td>
+</tr>
+<tr class="even">
+<td class="rowlabel lastrow">frozen</td>
+<td class="lastrow">52 (65.0%)</td>
+<td class="lastrow">52 (65.0%)</td>
+<td class="lastrow">52 (65.0%)</td>
+<td class="lastrow">52 (65.0%)</td>
+<td class="lastrow">208 (65.0%)</td>
+</tr>
+<tr class="odd">
+<td class="rowlabel firstrow"><span class="varlabel">rna_concentration</span></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+<td class="firstrow"></td>
+</tr>
+<tr class="even">
+<td class="rowlabel">0-100</td>
+<td>24 (30.0%)</td>
+<td>24 (30.0%)</td>
+<td>24 (30.0%)</td>
+<td>24 (30.0%)</td>
+<td>96 (30.0%)</td>
+</tr>
+<tr class="odd">
+<td class="rowlabel">100-200</td>
+<td>36 (45.0%)</td>
+<td>36 (45.0%)</td>
+<td>36 (45.0%)</td>
+<td>36 (45.0%)</td>
+<td>144 (45.0%)</td>
+</tr>
+<tr class="even">
+<td class="rowlabel lastrow">200+</td>
+<td class="lastrow">20 (25.0%)</td>
+<td class="lastrow">20 (25.0%)</td>
+<td class="lastrow">20 (25.0%)</td>
+<td class="lastrow">20 (25.0%)</td>
+<td class="lastrow">80 (25.0%)</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div style="margin-top: 40px;">
+<ul>
+<li>80 donors, each with one sample in all four conditions (320 samples).</li>
+<li>The four columns are identical: each donor acts as their own control, so the conditions are directly comparable.</li>
+</ul>
+</div>
+<div class="absolute" style="top: 260px; right: 0px; width: 320px; ">
+<p><strong>Libraries Used</strong></p>
+<ul>
+<li><code>tidyverse</code>: converted columns to factors (<code>mutate()</code>)</li>
+<li><code>table1</code>: summary table per condition (<code>table1()</code>)</li>
+</ul>
+</div>
+<aside class="notes">
+<ul>
+<li>80 donors × 4 conditions = 320 samples</li>
+<li>Half female / half male</li>
+<li>Mostly frozen, mostly RNA 100–200</li>
+<li>Identical columns → same donors everywhere</li>
+<li>Each donor = own control → differences due to treatments</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="results" class="slide level2">
 <h2>Results</h2>
