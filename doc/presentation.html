@@ -498,14 +498,14 @@ Group 20
 <pre><code># A tibble: 8 × 13
   sample_id donor condition replicate condition_name SL1344_infection
   &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;           
-1 iill_C    iill  C                 1 SL1344         infected        
-2 veqz_A    veqz  A                 1 naive          control         
-3 cicb_C    cicb  C                 1 SL1344         infected        
-4 eofe_C    eofe  C                 1 SL1344         infected        
-5 hikj_B    hikj  B                 1 IFNg           control         
-6 iasn_D    iasn  D                 1 IFNg_SL1344    infected        
-7 yemz_B    yemz  B                 1 IFNg           control         
-8 bima_C    bima  C                 1 SL1344         infected        
+1 golb_C    golb  C                 1 SL1344         infected        
+2 oarz_A_2  oarz  A                 2 naive          control         
+3 iasn_C    iasn  C                 1 SL1344         infected        
+4 zuta_D    zuta  D                 1 IFNg_SL1344    infected        
+5 zuta_C    zuta  C                 1 SL1344         infected        
+6 huls_A    huls  A                 1 naive          control         
+7 qolg_C    qolg  C                 1 SL1344         infected        
+8 oeoo_C    oeoo  C                 1 SL1344         infected        
 # ℹ 7 more variables: IFNg_status &lt;chr&gt;, received_as &lt;chr&gt;, mean_purity &lt;dbl&gt;,
 #   max_purity &lt;dbl&gt;, sex &lt;chr&gt;, rna_concentration &lt;chr&gt;, purity_bins &lt;chr&gt;</code></pre>
 </div>
@@ -847,8 +847,9 @@ Group 20
 <h3 id="model-per-gene">Model per gene</h3>
 <div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>compare_infected_nested <span class="ot">&lt;-</span> compare_infected_nested <span class="sc">|&gt;</span> </span>
 <span id="cb3-2"><a href=""></a>  <span class="fu">mutate</span>(<span class="at">model_object =</span> <span class="fu">map</span>(<span class="at">.x =</span> data,</span>
-<span id="cb3-3"><a href=""></a>                            <span class="at">.f =</span> <span class="sc">~</span><span class="fu">lm</span>(<span class="at">formula =</span> log2_counts <span class="sc">~</span> IFNg_status,</span>
-<span id="cb3-4"><a href=""></a>                            <span class="at">data =</span> .x)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-3"><a href=""></a>                            <span class="at">.f =</span> <span class="sc">~</span><span class="fu">lm</span>(</span>
+<span id="cb3-4"><a href=""></a>                              <span class="at">formula =</span> log2_counts <span class="sc">~</span> IFNg_status,</span>
+<span id="cb3-5"><a href=""></a>                              <span class="at">data =</span> .x)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
 <li><code>mutate()</code> + <code>map()</code>, applying <code>lm()</code> to every gene : log2_counts ~ IFNg_status</li>
 </ul>
