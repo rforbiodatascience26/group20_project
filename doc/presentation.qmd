@@ -179,7 +179,7 @@ It keeps only the rows that appear in the two data sets, without adding any colu
 
 ## Augment Data
 
-## Descriptive Analysis: Cohort
+## Descriptive Analysis: Cohort after cleaning
 
 ```{css, echo = FALSE}
 .reveal .Rtable1 table {
