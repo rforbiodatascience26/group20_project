@@ -10,7 +10,7 @@ Joana Andrade s263485: Data Preparation and Differential Expression analysis
 
 Leonor Ribeiro s263488: Data Preparation and PCA plot
 
-Maria Skompri sxxxx:
+Maria Skompri s263506: Descriptive analysis of gene expression/ Descriptive plot
 
 ## Link to the final project presentation:
 
