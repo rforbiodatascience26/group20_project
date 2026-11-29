@@ -179,6 +179,60 @@ It keeps only the rows that appear in the two data sets, without adding any colu
 
 ## Augment Data
 
+## Descriptive Analysis: Cohort after cleaning
+
+```{css, echo = FALSE}
+.reveal .Rtable1 table {
+  font-size: 19px !important;
+  width: 830px !important;
+}
+.reveal .Rtable1 td, .reveal .Rtable1 th {
+  padding: 6px 8px !important;
+}
+```
+
+```{r}
+#| echo: false
+#| message: false
+library("tidyverse")
+library("table1")
+
+cohort <- read_tsv("../data/02_sample_meta_clean.tsv",
+                   show_col_types = FALSE)
+
+cohort |>
+  mutate(
+    condition_name    = factor(condition_name),
+    sex               = factor(sex),
+    rna_concentration = factor(rna_concentration),
+    received_as       = factor(received_as)
+  ) |>
+  table1(
+    x = formula(~ sex + received_as + rna_concentration | condition_name),
+    data = _
+  )
+```
+
+::: {style="margin-top: 40px;"}
+-   `r n_distinct(cohort$donor)` donors, each with one sample in all four conditions (`r nrow(cohort)` samples).
+-   The four columns are identical: each donor acts as their own control, so the conditions are directly comparable.
+:::
+
+::: {.absolute top="260" right="0" width="320"}
+**Libraries Used**
+
+-   `tidyverse`: converted columns to factors (`mutate()`)
+-   `table1`: summary table per condition (`table1()`)
+:::
+
+::: notes
+-   80 donors × 4 conditions = 320 samples
+-   Half female / half male
+-   Mostly frozen, mostly RNA 100–200
+-   Identical columns → same donors everywhere
+-   Each donor = own control → differences due to treatments
+:::
+
 ## Results
 
 ### Gene expression differences from naïve
@@ -345,8 +399,7 @@ We do a multiple testing correction, ajusting the p.values using `p.adjust()`, w
 ::: {.column width="60%"}
 ![](images/05_key_plot_3.png){fig-align="left"}
 
-**Main takeaway**
-- `IFNγ` priming **strongly** induces target genes and more subtly represses others, with infection alone having minimal impact.
+**Main takeaway** - `IFNγ` priming **strongly** induces target genes and more subtly represses others, with infection alone having minimal impact.
 :::
 
 :::: columns
