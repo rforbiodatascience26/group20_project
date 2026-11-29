@@ -6,14 +6,15 @@ Dimitra Rigani sxxxx:
 
 Eduardo Castro sxxxx:
 
-Joana Andrade sxxxx:
+Joana Andrade s263485: Data Preparation and Differential Expression analysis
 
 Leonor Ribeiro s263488: Data Preparation and PCA plot
 
 Maria Skompri sxxxx:
 
 ## Link to the final project presentation:
-https://teaching.healthtech.dtu.dk/22100/rstudio5/files/r_for_bio_data_science/project/group20_project/doc/presentation.html#/title-slide 
+
+<https://teaching.healthtech.dtu.dk/22100/rstudio5/files/r_for_bio_data_science/project/group20_project/doc/presentation.html#/title-slide>
 
 ## Data retrieval instructions
 
