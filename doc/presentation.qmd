@@ -366,13 +366,13 @@ digraph G {
   C [label=<<b>Classify each gene</b><br/> case_when() function>,
      fillcolor="#DCEAF5", color="#416788", fontcolor="#243B53", width=4.5];
 
-  U [label=<<b>up</b><br/>q &lt; 0.05<br/>log2FC &gt; 1>,
+  U [label=<<b>up</b><br/>q &lt; 0.05<br/>log2FC &gt; 0.59>,
      fillcolor="#EE5C42", color="#CD4F39", fontcolor="white"];
 
   NS [label=<<b>not significant</b><br/>q ≥ 0.05>,
      fillcolor="#B3B3B3", color="#8C8C8C", fontcolor="#243B53"];
 
-  D [label=<<b>down</b><br/>q &lt; 0.05<br/>log2FC &lt; -1>,
+  D [label=<<b>down</b><br/>q &lt; 0.05<br/>log2FC &lt; -0.59>,
      fillcolor="#00688B", color="#004B63", fontcolor="white"];
 
   A -> B -> C;
