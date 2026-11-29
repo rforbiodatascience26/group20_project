@@ -12,6 +12,9 @@ Leonor Ribeiro s263488: Data Preparation and PCA plot
 
 Maria Skompri sxxxx:
 
+## Link to the final project presentation:
+https://teaching.healthtech.dtu.dk/22100/rstudio5/files/r_for_bio_data_science/project/group20_project/doc/presentation.html#/title-slide 
+
 ## Data retrieval instructions
 
 In every .qmd file, we have programatical retrieval of the data directly from the source.
