@@ -482,7 +482,7 @@ Group 20
 </section>
 <section id="clean-data" class="slide level2">
 <h2>Clean data</h2>
-<p><strong>Libraries</strong> : <code>tidyverse</code></p>
+<p><strong>Libraries Used</strong> : <code>tidyverse</code></p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <h3 id="sample-metadata"><strong>Sample</strong> <strong>MetaData</strong></h3>
@@ -498,14 +498,14 @@ Group 20
 <pre><code># A tibble: 8 × 13
   sample_id donor condition replicate condition_name SL1344_infection
   &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;           
-1 yuze_C    yuze  C                 1 SL1344         infected        
-2 liun_C    liun  C                 1 SL1344         infected        
-3 huls_C    huls  C                 1 SL1344         infected        
-4 kuxp_A    kuxp  A                 1 naive          control         
-5 iill_B    iill  B                 1 IFNg           control         
-6 hehd_D    hehd  D                 1 IFNg_SL1344    infected        
-7 sukz_B    sukz  B                 1 IFNg           control         
-8 qimz_D    qimz  D                 1 IFNg_SL1344    infected        
+1 iill_C    iill  C                 1 SL1344         infected        
+2 veqz_A    veqz  A                 1 naive          control         
+3 cicb_C    cicb  C                 1 SL1344         infected        
+4 eofe_C    eofe  C                 1 SL1344         infected        
+5 hikj_B    hikj  B                 1 IFNg           control         
+6 iasn_D    iasn  D                 1 IFNg_SL1344    infected        
+7 yemz_B    yemz  B                 1 IFNg           control         
+8 bima_C    bima  C                 1 SL1344         infected        
 # ℹ 7 more variables: IFNg_status &lt;chr&gt;, received_as &lt;chr&gt;, mean_purity &lt;dbl&gt;,
 #   max_purity &lt;dbl&gt;, sex &lt;chr&gt;, rna_concentration &lt;chr&gt;, purity_bins &lt;chr&gt;</code></pre>
 </div>
@@ -614,6 +614,30 @@ Group 20
 </section>
 <section id="augment-data" class="slide level2">
 <h2>Augment Data</h2>
+<p><strong>Libraries Used:</strong> <code>tidyverse</code></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>1. Reshape &amp; Standardize (<code>pivot_longer</code>, <code>mutate</code>)</strong></p>
+<ul>
+<li>Converted <code>clean_counts_norm_df</code> from wide to long format (<code>gene_id</code>, <code>sample_id</code>, <code>log2_counts</code>).</li>
+<li>Removed the <code>"_2"</code> suffix in <code>sample_id</code> (<code>str_remove()</code>) to keep sample identifiers consistent across replicates.</li>
+</ul>
+<p><strong>2. Merge Datasets (<code>inner_join</code>)</strong></p>
+<ul>
+<li>Joined expression values with <code>clean_sample_meta</code> by <code>sample_id</code>.</li>
+<li>Retained only samples present in both datasets (<strong>320 samples × 15,448 genes</strong>).</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>3. Gene-Level Organization (<code>group_by</code>, <code>nest</code>)</strong></p>
+<ul>
+<li>Grouped <code>merged_data</code> by <code>gene_id</code> and nested sample observations into list-columns (<code>merged_data_nested</code>).</li>
+<li>Enables fitting one linear model per gene cleanly using <code>purrr::map()</code>.</li>
+</ul>
+<p><strong>4. Condition Summaries (<code>summarise</code>)</strong></p>
+<ul>
+<li>Computed mean and SD of <code>log2_counts</code> per gene and condition (<code>gene_summary</code>) for downstream exploratory plots.</li>
+</ul>
+</div></div>
 </section>
 <section id="descriptive-analysis-cohort-after-cleaning" class="slide level2">
 <h2>Descriptive Analysis: Cohort after cleaning</h2>
@@ -657,7 +681,7 @@ Group 20
 </thead>
 <tbody>
 <tr class="odd">
-<td class="rowlabel firstrow"><span class="varlabel">sex</span></td>
+<td class="rowlabel firstrow">sex</td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
@@ -681,7 +705,7 @@ Group 20
 <td class="lastrow">152 (47.5%)</td>
 </tr>
 <tr class="even">
-<td class="rowlabel firstrow"><span class="varlabel">received_as</span></td>
+<td class="rowlabel firstrow">received_as</td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
@@ -705,7 +729,7 @@ Group 20
 <td class="lastrow">208 (65.0%)</td>
 </tr>
 <tr class="odd">
-<td class="rowlabel firstrow"><span class="varlabel">rna_concentration</span></td>
+<td class="rowlabel firstrow">rna_concentration</td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
@@ -783,9 +807,6 @@ Group 20
 <li>All three distributions peaked near zero.</li>
 <li>The IFNg-only condition had the narrowest peak. The combined IFNg and SL1344 condition showed the widest spread around its peak.</li>
 </ul>
-</section>
-<section id="discussion" class="slide level2">
-<h2>Discussion</h2>
 </section>
 <section id="exploratory-analysis-pca" class="slide level2">
 <h2>Exploratory Analysis: PCA</h2>
