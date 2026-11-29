@@ -22,6 +22,8 @@ library("table1")
 library("broom")
 library("ggplot2")
 library("factoextra")
+library("ggrepel")
+library("ggridges")
 ```
 
 ## Load Data
