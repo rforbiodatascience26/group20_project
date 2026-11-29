@@ -45,3 +45,7 @@ The datasets used in this project were obtained from zenodo database.
 -   Source: <https://zenodo.org/records/259661>
 
 -   Instructions: Download the file and place it in the `_raw/` directory.
+
+## Declaration of AI Use
+
+Generative AI tools were used to assist with debugging R code, refining plot formatting, and structuring the Quarto presentation slides. All code, analyses, and biological interpretations were reviewed, adapted, and verified by the authors.
