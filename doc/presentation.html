@@ -482,7 +482,7 @@ Group 20
 </section>
 <section id="clean-data" class="slide level2">
 <h2>Clean data</h2>
-<p><strong>Libraries</strong> : <code>tidyverse</code></p>
+<p><strong>Libraries Used</strong> : <code>tidyverse</code></p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <h3 id="sample-metadata"><strong>Sample</strong> <strong>MetaData</strong></h3>
@@ -498,14 +498,14 @@ Group 20
 <pre><code># A tibble: 8 × 13
   sample_id donor condition replicate condition_name SL1344_infection
   &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;           
-1 yuze_C    yuze  C                 1 SL1344         infected        
-2 liun_C    liun  C                 1 SL1344         infected        
-3 huls_C    huls  C                 1 SL1344         infected        
-4 kuxp_A    kuxp  A                 1 naive          control         
-5 iill_B    iill  B                 1 IFNg           control         
-6 hehd_D    hehd  D                 1 IFNg_SL1344    infected        
-7 sukz_B    sukz  B                 1 IFNg           control         
-8 qimz_D    qimz  D                 1 IFNg_SL1344    infected        
+1 iisa_C    iisa  C                 1 SL1344         infected        
+2 eiwy_B    eiwy  B                 1 IFNg           control         
+3 xugn_D    xugn  D                 1 IFNg_SL1344    infected        
+4 hayt_A    hayt  A                 1 naive          control         
+5 coyi_D    coyi  D                 1 IFNg_SL1344    infected        
+6 sukz_B    sukz  B                 1 IFNg           control         
+7 cehw_C    cehw  C                 1 SL1344         infected        
+8 sojd_C    sojd  C                 1 SL1344         infected        
 # ℹ 7 more variables: IFNg_status &lt;chr&gt;, received_as &lt;chr&gt;, mean_purity &lt;dbl&gt;,
 #   max_purity &lt;dbl&gt;, sex &lt;chr&gt;, rna_concentration &lt;chr&gt;, purity_bins &lt;chr&gt;</code></pre>
 </div>
@@ -614,6 +614,30 @@ Group 20
 </section>
 <section id="augment-data" class="slide level2">
 <h2>Augment Data</h2>
+<p><strong>Libraries Used:</strong> <code>tidyverse</code></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>1. Reshape &amp; Standardize (<code>pivot_longer</code>, <code>mutate</code>)</strong></p>
+<ul>
+<li>Converted <code>clean_counts_norm_df</code> from wide to long format (<code>gene_id</code>, <code>sample_id</code>, <code>log2_counts</code>).</li>
+<li>Removed the <code>"_2"</code> suffix in <code>sample_id</code> (<code>str_remove()</code>) to keep sample identifiers consistent across replicates.</li>
+</ul>
+<p><strong>2. Merge Datasets (<code>inner_join</code>)</strong></p>
+<ul>
+<li>Joined expression values with <code>clean_sample_meta</code> by <code>sample_id</code>.</li>
+<li>Retained only samples present in both datasets (<strong>320 samples × 15,448 genes</strong>).</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>3. Gene-Level Organization (<code>group_by</code>, <code>nest</code>)</strong></p>
+<ul>
+<li>Grouped <code>merged_data</code> by <code>gene_id</code> and nested sample observations into list-columns (<code>merged_data_nested</code>).</li>
+<li>Enables fitting one linear model per gene cleanly using <code>purrr::map()</code>.</li>
+</ul>
+<p><strong>4. Condition Summaries (<code>summarise</code>)</strong></p>
+<ul>
+<li>Computed mean and SD of <code>log2_counts</code> per gene and condition (<code>gene_summary</code>) for downstream exploratory plots.</li>
+</ul>
+</div></div>
 </section>
 <section id="descriptive-analysis-cohort-after-cleaning" class="slide level2">
 <h2>Descriptive Analysis: Cohort after cleaning</h2>
@@ -657,7 +681,7 @@ Group 20
 </thead>
 <tbody>
 <tr class="odd">
-<td class="rowlabel firstrow"><span class="varlabel">sex</span></td>
+<td class="rowlabel firstrow">sex</td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
@@ -681,7 +705,7 @@ Group 20
 <td class="lastrow">152 (47.5%)</td>
 </tr>
 <tr class="even">
-<td class="rowlabel firstrow"><span class="varlabel">received_as</span></td>
+<td class="rowlabel firstrow">received_as</td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
@@ -705,7 +729,7 @@ Group 20
 <td class="lastrow">208 (65.0%)</td>
 </tr>
 <tr class="odd">
-<td class="rowlabel firstrow"><span class="varlabel">rna_concentration</span></td>
+<td class="rowlabel firstrow">rna_concentration</td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
 <td class="firstrow"></td>
@@ -784,9 +808,6 @@ Group 20
 <li>The IFNg-only condition had the narrowest peak. The combined IFNg and SL1344 condition showed the widest spread around its peak.</li>
 </ul>
 </section>
-<section id="discussion" class="slide level2">
-<h2>Discussion</h2>
-</section>
 <section id="exploratory-analysis-pca" class="slide level2">
 <h2>Exploratory Analysis: PCA</h2>
 <div class="columns">
@@ -826,8 +847,9 @@ Group 20
 <h3 id="model-per-gene">Model per gene</h3>
 <div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>compare_infected_nested <span class="ot">&lt;-</span> compare_infected_nested <span class="sc">|&gt;</span> </span>
 <span id="cb3-2"><a href=""></a>  <span class="fu">mutate</span>(<span class="at">model_object =</span> <span class="fu">map</span>(<span class="at">.x =</span> data,</span>
-<span id="cb3-3"><a href=""></a>                            <span class="at">.f =</span> <span class="sc">~</span><span class="fu">lm</span>(<span class="at">formula =</span> log2_counts <span class="sc">~</span> IFNg_status,</span>
-<span id="cb3-4"><a href=""></a>                            <span class="at">data =</span> .x)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-3"><a href=""></a>                            <span class="at">.f =</span> <span class="sc">~</span><span class="fu">lm</span>(</span>
+<span id="cb3-4"><a href=""></a>                              <span class="at">formula =</span> log2_counts <span class="sc">~</span> IFNg_status,</span>
+<span id="cb3-5"><a href=""></a>                              <span class="at">data =</span> .x)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
 <li><code>mutate()</code> + <code>map()</code>, applying <code>lm()</code> to every gene : log2_counts ~ IFNg_status</li>
 </ul>
@@ -887,7 +909,7 @@ Group 20
 <polygon fill="#ee5c42" stroke="#cd4f39" stroke-width="1.5" points="144,-65 0,-65 0,0 144,0 144,-65"></polygon>
 <text text-anchor="start" x="63.45" y="-41.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">up</text>
 <text text-anchor="start" x="46.51" y="-27.9" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">q &lt; 0.05</text>
-<text text-anchor="start" x="37.56" y="-13.9" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">log2FC &gt; 1</text>
+<text text-anchor="start" x="27.83" y="-13.9" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">log2FC &gt; 0.59</text>
 </g>
 <!-- C&#45;&gt;U -->
 <g id="edge5" class="edge">
@@ -914,7 +936,7 @@ Group 20
 <polygon fill="#00688b" stroke="#004b63" stroke-width="1.5" points="468,-65 324,-65 324,0 468,0 468,-65"></polygon>
 <text text-anchor="start" x="377.73" y="-41.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">down</text>
 <text text-anchor="start" x="370.51" y="-27.9" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">q &lt; 0.05</text>
-<text text-anchor="start" x="359.23" y="-13.9" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">log2FC &lt; -1</text>
+<text text-anchor="start" x="349.5" y="-13.9" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">log2FC &lt; -0.59</text>
 </g>
 <!-- C&#45;&gt;D -->
 <g id="edge3" class="edge">

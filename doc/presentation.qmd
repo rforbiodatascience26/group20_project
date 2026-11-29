@@ -90,7 +90,7 @@ We analyzed the RNA-seq dataset from Alasoo et al. (2018), which uses iPSC-deriv
 
 ## Clean data
 
-**Libraries** : `tidyverse`
+**Libraries Used** : `tidyverse`
 
 ::::: columns
 ::: {.column width="50%"}
@@ -108,6 +108,14 @@ We analyzed the RNA-seq dataset from Alasoo et al. (2018), which uses iPSC-deriv
 
 ```{r}
 library("tidyverse")
+#| eval: false
+
+dir.create("../data/_raw", recursive = TRUE, showWarnings = FALSE)
+download.file(
+  url      = "https://zenodo.org/records/259661/files/RNA_sample_metadata.txt.gz?download=1",
+  destfile = "../data/_raw/RNA_sample_metadata.txt.gz",
+  mode     = "wb"
+)
 sample_meta <- read_tsv("../data/_raw/RNA_sample_metadata.txt.gz", show_col_types = FALSE)
 
 clean_sample_meta <- sample_meta |>
@@ -179,6 +187,33 @@ It keeps only the rows that appear in the two data sets, without adding any colu
 
 ## Augment Data
 
+**Libraries Used:** `tidyverse`
+
+::::: columns
+::: {.column width="50%"}
+**1. Reshape & Standardize (`pivot_longer`, `mutate`)**
+
+-   Converted `clean_counts_norm_df` from wide to long format (`gene_id`, `sample_id`, `log2_counts`).
+-   Removed the `"_2"` suffix in `sample_id` (`str_remove()`) to keep sample identifiers consistent across replicates.
+
+**2. Merge Datasets (`inner_join`)**
+
+-   Joined expression values with `clean_sample_meta` by `sample_id`.
+-   Retained only samples present in both datasets (**320 samples × 15,448 genes**).
+:::
+
+::: {.column width="50%"}
+**3. Gene-Level Organization (`group_by`, `nest`)**
+
+-   Grouped `merged_data` by `gene_id` and nested sample observations into list-columns (`merged_data_nested`).
+-   Enables fitting one linear model per gene cleanly using `purrr::map()`.
+
+**4. Condition Summaries (`summarise`)**
+
+-   Computed mean and SD of `log2_counts` per gene and condition (`gene_summary`) for downstream exploratory plots.
+:::
+:::::
+
 ## Descriptive Analysis: Cohort after cleaning
 
 ```{css, echo = FALSE}
@@ -242,8 +277,6 @@ cohort |>
 -   All three distributions peaked near zero.
 -   The IFNg-only condition had the narrowest peak. The combined IFNg and SL1344 condition showed the widest spread around its peak.
 
-## Discussion
-
 ## Exploratory Analysis: PCA
 
 ::::: columns
@@ -293,8 +326,9 @@ compare_infected <- merged_data |>
 ``` r
 compare_infected_nested <- compare_infected_nested |> 
   mutate(model_object = map(.x = data,
-                            .f = ~lm(formula = log2_counts ~ IFNg_status,
-                            data = .x)))
+                            .f = ~lm(
+                              formula = log2_counts ~ IFNg_status,
+                              data = .x)))
 ```
 
 -   `mutate()` + `map()`, applying `lm()` to every gene : log2_counts \~ IFNg_status
@@ -332,13 +366,13 @@ digraph G {
   C [label=<<b>Classify each gene</b><br/> case_when() function>,
      fillcolor="#DCEAF5", color="#416788", fontcolor="#243B53", width=4.5];
 
-  U [label=<<b>up</b><br/>q &lt; 0.05<br/>log2FC &gt; 1>,
+  U [label=<<b>up</b><br/>q &lt; 0.05<br/>log2FC &gt; 0.59>,
      fillcolor="#EE5C42", color="#CD4F39", fontcolor="white"];
 
   NS [label=<<b>not significant</b><br/>q ≥ 0.05>,
      fillcolor="#B3B3B3", color="#8C8C8C", fontcolor="#243B53"];
 
-  D [label=<<b>down</b><br/>q &lt; 0.05<br/>log2FC &lt; -1>,
+  D [label=<<b>down</b><br/>q &lt; 0.05<br/>log2FC &lt; -0.59>,
      fillcolor="#00688B", color="#004B63", fontcolor="white"];
 
   A -> B -> C;

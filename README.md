@@ -6,11 +6,15 @@ Dimitra Rigani sxxxx:
 
 Eduardo Castro sxxxx:
 
-Joana Andrade sxxxx:
+Joana Andrade s263485: Data Preparation and Differential Expression analysis
 
 Leonor Ribeiro s263488: Data Preparation and PCA plot
 
 Maria Skompri s263506: Descriptive analysis of gene expression/ Descriptive plot
+
+## Link to the final project presentation:
+
+<https://teaching.healthtech.dtu.dk/22100/rstudio5/files/r_for_bio_data_science/project/group20_project/doc/presentation.html#/title-slide>
 
 ## Data retrieval instructions
 
@@ -45,3 +49,7 @@ The datasets used in this project were obtained from zenodo database.
 -   Source: <https://zenodo.org/records/259661>
 
 -   Instructions: Download the file and place it in the `_raw/` directory.
+
+## Declaration of AI Use
+
+Generative AI tools were used to assist with debugging R code, refining plot formatting, and structuring the Quarto presentation slides. All code, analyses, and biological interpretations were reviewed, adapted, and verified by the authors.
