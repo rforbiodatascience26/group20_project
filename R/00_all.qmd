@@ -32,19 +32,19 @@ library("ggridges")
 #| eval: false
 download.file(
   url      = "https://zenodo.org/records/259661/files/RNA_cqn_matrix.txt.gz?download=1",
-  destfile = "data/_raw/RNA_cqn_matrix.txt.gz",
+  destfile = "../data/_raw/RNA_cqn_matrix.txt.gz",
   mode     = "wb"
 )
 
 download.file(
   url      = "https://zenodo.org/records/259661/files/RNA_sample_metadata.txt.gz?download=1",
-  destfile = "data/_raw/RNA_sample_metadata.txt.gz",
+  destfile = "../data/_raw/RNA_sample_metadata.txt.gz",
   mode     = "wb"
 )
 
 download.file(
   url      = "https://zenodo.org/records/259661/files/RNA_count_matrix.txt.gz?download=1",
-  destfile = "data/_raw/RNA_count_matrix.txt.gz",
+  destfile = "../data/_raw/RNA_count_matrix.txt.gz",
   mode     = "wb"
 )
 ```
@@ -52,18 +52,18 @@ download.file(
 ```{r}
 
 # sample meta data
-sample_meta <- read_tsv("data/_raw/RNA_sample_metadata.txt.gz", show_col_types = FALSE)
-write_tsv(x = sample_meta, file = "data/01_sample_meta_load.tsv")
+sample_meta <- read_tsv("../data/_raw/RNA_sample_metadata.txt.gz", show_col_types = FALSE)
+write_tsv(x = sample_meta, file = "../data/01_sample_meta_load.tsv")
 
 # counts raw data
-counts_raw_df <- read.delim("data/_raw/RNA_count_matrix.txt.gz", check.names = FALSE) |>
+counts_raw_df <- read.delim("../data/_raw/RNA_count_matrix.txt.gz", check.names = FALSE) |>
   as_tibble(rownames = "gene_id")
-write_tsv(x = counts_raw_df, file = "data/01_counts_raw_df_load.tsv")
+write_tsv(x = counts_raw_df, file = "../data/01_counts_raw_df_load.tsv")
 
 # counts data normalized
-counts_norm_df <- read.delim("data/_raw/RNA_cqn_matrix.txt.gz", check.names = FALSE) |>
+counts_norm_df <- read.delim("../data/_raw/RNA_cqn_matrix.txt.gz", check.names = FALSE) |>
   as_tibble(rownames = "gene_id")
-write_tsv(x = counts_norm_df, file = "data/01_counts_raw_df_load.tsv")
+write_tsv(x = counts_norm_df, file = "../data/01_counts_raw_df_load.tsv")
 ```
 
 ## Data Description
@@ -250,7 +250,7 @@ clean_sample_meta <- clean_sample_meta |>
 Finally, we can export the cleaned sample metadata
 
 ```{r}
-write_tsv(x = clean_sample_meta, file = "data/02_sample_meta_clean.tsv")
+write_tsv(x = clean_sample_meta, file = "../data/02_sample_meta_clean.tsv")
 ```
 
 ### Normalised Counts data
@@ -274,7 +274,7 @@ clean_counts_norm_df <- counts_norm_df |>
 Exporting the clean normalised data
 
 ```{r}
-write_tsv(x = clean_counts_norm_df, file = "data/02_counts_norm_clean.tsv")
+write_tsv(x = clean_counts_norm_df, file = "../data/02_counts_norm_clean.tsv")
 ```
 
 ## Augment Data
@@ -358,10 +358,100 @@ gene_summary|>
 ```{r}
 dim(gene_summary)
 
-n_distinct(gene_summary$gene_id)
+n_distinct(gene_summary$gene_id)### Descriptive Analysis of Gene Expression
+
 ```
 
-## Description Plots
+## Descriptive Analysis
+
+### Describing a cohort
+
+Before the analysis, we wanted to describe the donors that remained after cleaning and check whether the four conditions were comparable. We used a summary table of the sample metadata. The table shows the sex of the donors, how the samples were received and the RNA concentration, separately for each condition.
+
+```{r}
+cohort_table <- clean_sample_meta |>
+  mutate(
+    condition_name    = factor(condition_name),
+    sex               = factor(sex),
+    rna_concentration = factor(rna_concentration),
+    received_as       = factor(received_as)
+  ) |>
+  table1(
+    x = formula(~ sex + received_as + rna_concentration | condition_name),
+    data = _
+  )
+
+cohort_table
+```
+
+### Results
+
+The original dataset contained 84 donors (336 samples). During cleaning, three donors without purity information and one donor whose samples were received as alive/frozen were removed. After cleaning, the dataset contains 80 donors, and every donor contributes one sample in each of the four conditions (320 samples in total). As seen from the table, out of 80 donors 42 are female and 38 are male, so both genders have almost equal representation and the results are not dominated by one gender. The majority of the samples were received frozen (52 donors), while the rest were received alive (28 donors).
+
+RNA concentration shows some variability between donors. Most samples had a concentration between 100 and 200 (45%), followed by 0-100 (30%) and only 25% had a concentration above 200.
+
+All four columns of the table are identical and this is happening due to the fact that the same donors were used in every condition. Each donor acts as their own control and the conditions can be evaluated within the same people. Therefore, the conditions do not differ in sex, sample handling or RNA concentration. Any differences in gene expression found between the conditions in the later analysis are most likely due to the treatments rather than to these factors.
+
+## Description Plot
+
+### Descriptive Analysis of Gene Expression
+
+We wanted to see how gene expression differed across the three experimental conditions. We used the naïve condition as our reference because those cells were neither exposed to IFNγ nor infected with Salmonella. By comparing each condition with the same reference, we could see how large the differences were and how much they varied from gene to gene.
+
+1.  Mean Expression Differences Relative to Naïve We used the mean normalized log2 expression values already calculated in gene_summary. To see how each gene’s expression differed from the untreated condition, we matched its mean in each experimental condition with its mean in the naïve condition and subtracted the naïve mean. This gave every gene its own baseline and let us compare how much expression differed across the three conditions. Positive values mean higher expression than in naïve, negative values mean lower expression, and zero means the two means were equal.
+
+```{r}
+expression_changes <- gene_summary |>
+  select(gene_id, condition_name, mean_counts) |>
+  # Put the four condition means side by side for each gene
+  pivot_wider(
+    names_from = condition_name,
+    values_from = mean_counts
+  ) |>
+  # Create one row per gene and experimental condition
+  pivot_longer(
+    cols = c(IFNg, SL1344, IFNg_SL1344),
+    names_to = "condition",
+    values_to = "condition_mean"
+  ) |>
+  mutate(expression_change = condition_mean - naive)
+```
+
+2.  Distribution of Gene Expression Differences We drew one histogram for each experimental condition. The horizontal axis shows the difference in mean expression from naïve. Each bar counts how many genes had a difference within that range. Taller bars show where more genes are grouped, and a wider histogram shows that the differences are more spread out across genes.
+
+```{r}
+plot_expression <- expression_changes |>
+  ggplot(aes(x = expression_change, fill = condition)) +
+  geom_histogram(bins = 50, alpha = 0.7) +
+  facet_wrap(~ condition, nrow = 1) +
+  labs(
+    title = "Gene Expression Changes Compared with Naïve",
+    x = "Difference in mean normalized log2 expression from naïve",
+    y = "Number of genes",
+    caption = paste0(
+      "Data: Alasoo et al. (2018) | Naïve reference: authors' analysis code\n",
+      "Data reshaping: tidyr | Histograms and panels: ggplot2"
+    )
+  ) +
+  theme_minimal() +
+  
+  theme(
+    legend.position = "none",
+    plot.title.position = "plot",
+    plot.title = element_text(hjust = 0.5, size = 16),
+    plot.caption.position = "plot",
+    plot.caption = element_text(hjust = 0.5, size = 10),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 14),
+    strip.text = element_text(size = 14)
+  )
+
+plot_expression
+```
+
+Results
+
+In all three histograms, the tallest bars were close to zero. The IFNγ condition had the narrowest peak, with differences clustered close to zero. The differences were more spread out in the SL1344 condition. The combined IFNγ and SL1344 condition had the widest spread around its peak.
 
 ## Analysis Plots
 
@@ -660,6 +750,8 @@ estimates_control |>
 
 ### 3. Ridge Plot
 
+We will now select the top 30 upregulated and downregulated genes, pooled across all donors, selected from the primed vs naive comparison in **infected** cells.
+
 ```{r}
 n_genes <- 30
 
@@ -670,6 +762,8 @@ top_genes <- estimates_infected |>
   ungroup() |>
   select(gene_id, sign)
 ```
+
+Plotting using ggridges:
 
 ```{r}
 plot_data <- merged_data |>

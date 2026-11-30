@@ -2,19 +2,19 @@
 
 ## Contributions
 
-Dimitra Rigani sxxxx:
+Dimitra Rigani s263484: Descriptive Analysis/Describing a cohort
 
-Eduardo Castro sxxxx:
+Eduardo Castro s263517: Ridge plot analysis
 
 Joana Andrade s263485: Data Preparation and Differential Expression analysis
 
 Leonor Ribeiro s263488: Data Preparation and PCA plot
 
-Maria Skompri sxxxx:
+Maria Skompri s263506: Descriptive analysis of gene expression/ Descriptive plot
 
 ## Link to the final project presentation:
 
-<https://teaching.healthtech.dtu.dk/22100/rstudio5/files/r_for_bio_data_science/project/group20_project/doc/presentation.html#/title-slide>
+<https://raw.githack.com/rforbiodatascience26/group20_project/main/doc/presentation.html>
 
 ## Data retrieval instructions
 

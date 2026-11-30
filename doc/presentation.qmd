@@ -227,10 +227,10 @@ It keeps only the rows that appear in the two data sets, without adding any colu
 ```
 
 ```{r}
-#| echo: false
-#| message: false
 library("tidyverse")
 library("table1")
+#| echo: false
+#| message: false
 
 cohort <- read_tsv("../data/02_sample_meta_clean.tsv",
                    show_col_types = FALSE)
@@ -268,14 +268,27 @@ cohort |>
 -   Each donor = own control → differences due to treatments
 :::
 
-## Results
+## Descriptive Analysis: Gene expression differences from naïve
 
-### Gene expression differences from naïve
+::::: columns
+::: {.column width="65%"}
+*Each gene is compared with its own mean expression in untreated (naïve) cells.*
 
-![](../results/04_key_plot_1.png){width="76%" fig-align="center"}
+![](../results/04_key_plot_1.png){width="100%" fig-align="center"}
+:::
+
+::: {.column width="30%"}
+**Libraries Used**
+
+-   `tidyverse` reshaped the data (`pivot_wider()`, `pivot_longer()`) and created the histograms (`geom_histogram()`, `facet_wrap()`).
+
+**Plot Interpretation**
 
 -   All three distributions peaked near zero.
--   The IFNg-only condition had the narrowest peak. The combined IFNg and SL1344 condition showed the widest spread around its peak.
+-   The **IFNg-only** condition had the narrowest peak.
+-   The **combined IFNg and SL1344** condition showed the widest spread around its peak.
+:::
+:::::
 
 ## Exploratory Analysis: PCA
 
@@ -440,7 +453,7 @@ We do a multiple testing correction, ajusting the p.values using `p.adjust()`, w
 ::: {.column width="40%"}
 **Libraries Used**
 
--   `tidyverse`: selected the top 30 genes (`slice_max()`) and plotted all genes (`ggplot ()`)
+-   `tidyverse`: selected the top 30 genes (`slice_min()`) and plotted them (`ggplot ()`)
 -   `ggridges`: used to build the ridgeline plot (`geom_density_ridges()`)
 
 **Plot Interpretation**

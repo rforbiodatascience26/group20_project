@@ -498,14 +498,14 @@ Group 20
 <pre><code># A tibble: 8 × 13
   sample_id donor condition replicate condition_name SL1344_infection
   &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;           
-1 iisa_C    iisa  C                 1 SL1344         infected        
-2 eiwy_B    eiwy  B                 1 IFNg           control         
-3 xugn_D    xugn  D                 1 IFNg_SL1344    infected        
-4 hayt_A    hayt  A                 1 naive          control         
-5 coyi_D    coyi  D                 1 IFNg_SL1344    infected        
-6 sukz_B    sukz  B                 1 IFNg           control         
-7 cehw_C    cehw  C                 1 SL1344         infected        
-8 sojd_C    sojd  C                 1 SL1344         infected        
+1 bima_B    bima  B                 1 IFNg           control         
+2 golb_A    golb  A                 1 naive          control         
+3 guss_B    guss  B                 1 IFNg           control         
+4 gomv_B    gomv  B                 1 IFNg           control         
+5 oarz_B_2  oarz  B                 2 IFNg           control         
+6 oarz_D_2  oarz  D                 2 IFNg_SL1344    infected        
+7 hayt_D    hayt  D                 1 IFNg_SL1344    infected        
+8 meqo_C    meqo  C                 1 SL1344         infected        
 # ℹ 7 more variables: IFNg_status &lt;chr&gt;, received_as &lt;chr&gt;, mean_purity &lt;dbl&gt;,
 #   max_purity &lt;dbl&gt;, sex &lt;chr&gt;, rna_concentration &lt;chr&gt;, purity_bins &lt;chr&gt;</code></pre>
 </div>
@@ -799,14 +799,28 @@ Group 20
           display:block!important;
       }</style></aside>
 </section>
-<section id="results" class="slide level2">
-<h2>Results</h2>
-<h3 id="gene-expression-differences-from-naïve">Gene expression differences from naïve</h3>
-
-<img data-src="../results/04_key_plot_1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:76.0%"><ul>
-<li>All three distributions peaked near zero.</li>
-<li>The IFNg-only condition had the narrowest peak. The combined IFNg and SL1344 condition showed the widest spread around its peak.</li>
+<section id="descriptive-analysis-gene-expression-differences-from-naïve" class="slide level2">
+<h2>Descriptive Analysis: Gene expression differences from naïve</h2>
+<div class="columns">
+<div class="column" style="width:65%;">
+<p><em>Each gene is compared with its own mean expression in untreated (naïve) cells.</em></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../results/04_key_plot_1.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div><div class="column" style="width:30%;">
+<p><strong>Libraries Used</strong></p>
+<ul>
+<li><code>tidyverse</code> reshaped the data (<code>pivot_wider()</code>, <code>pivot_longer()</code>) and created the histograms (<code>geom_histogram()</code>, <code>facet_wrap()</code>).</li>
 </ul>
+<p><strong>Plot Interpretation</strong></p>
+<ul>
+<li>All three distributions peaked near zero.</li>
+<li>The <strong>IFNg-only</strong> condition had the narrowest peak.</li>
+<li>The <strong>combined IFNg and SL1344</strong> condition showed the widest spread around its peak.</li>
+</ul>
+</div></div>
 </section>
 <section id="exploratory-analysis-pca" class="slide level2">
 <h2>Exploratory Analysis: PCA</h2>
@@ -1011,7 +1025,7 @@ Group 20
 <div class="column" style="width:40%;">
 <p><strong>Libraries Used</strong></p>
 <ul>
-<li><code>tidyverse</code>: selected the top 30 genes (<code>slice_max()</code>) and plotted all genes (<code>ggplot ()</code>)</li>
+<li><code>tidyverse</code>: selected the top 30 genes (<code>slice_min()</code>) and plotted them (<code>ggplot ()</code>)</li>
 <li><code>ggridges</code>: used to build the ridgeline plot (<code>geom_density_ridges()</code>)</li>
 </ul>
 <p><strong>Plot Interpretation</strong></p>
