@@ -2,15 +2,15 @@
 
 ## Contributions
 
-Dimitra Rigani s263484: Descriptive Analysis/Describing a cohort
+Dimitra Rigani s263484 (DimitraRig): Descriptive Analysis/Describing a cohort
 
-Eduardo Castro s263517: Ridge plot analysis
+Eduardo Castro s263517 (caszztro): Ridge plot analysis
 
-Joana Andrade s263485: Data Preparation and Differential Expression analysis
+Joana Andrade s263485 (JoanaMGA): Data Preparation and Differential Expression analysis
 
-Leonor Ribeiro s263488: Data Preparation and PCA plot
+Leonor Ribeiro s263488 (leonormoraisribeiro): Data Preparation and PCA plot
 
-Maria Skompri s263506: Descriptive analysis of gene expression/ Descriptive plot
+Maria Skompri s263506 (mariaskompri): Descriptive analysis of gene expression/ Descriptive plot
 
 ## Link to the final project presentation:
 
