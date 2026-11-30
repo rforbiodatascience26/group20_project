@@ -1,4 +1,4 @@
-# group20_project
+# group_20_project
 
 ## Contributions
 
