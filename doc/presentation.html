@@ -498,14 +498,14 @@ Group 20
 <pre><code># A tibble: 8 × 13
   sample_id donor condition replicate condition_name SL1344_infection
   &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;           
-1 fafq_C    fafq  C                 1 SL1344         infected        
-2 cicb_C    cicb  C                 1 SL1344         infected        
-3 podx_A    podx  A                 1 naive          control         
-4 ougl_D    ougl  D                 1 IFNg_SL1344    infected        
-5 iicq_D    iicq  D                 1 IFNg_SL1344    infected        
-6 cehw_D    cehw  D                 1 IFNg_SL1344    infected        
-7 cehw_C    cehw  C                 1 SL1344         infected        
-8 heja_C    heja  C                 1 SL1344         infected        
+1 bima_B    bima  B                 1 IFNg           control         
+2 golb_A    golb  A                 1 naive          control         
+3 guss_B    guss  B                 1 IFNg           control         
+4 gomv_B    gomv  B                 1 IFNg           control         
+5 oarz_B_2  oarz  B                 2 IFNg           control         
+6 oarz_D_2  oarz  D                 2 IFNg_SL1344    infected        
+7 hayt_D    hayt  D                 1 IFNg_SL1344    infected        
+8 meqo_C    meqo  C                 1 SL1344         infected        
 # ℹ 7 more variables: IFNg_status &lt;chr&gt;, received_as &lt;chr&gt;, mean_purity &lt;dbl&gt;,
 #   max_purity &lt;dbl&gt;, sex &lt;chr&gt;, rna_concentration &lt;chr&gt;, purity_bins &lt;chr&gt;</code></pre>
 </div>
@@ -1025,7 +1025,7 @@ Group 20
 <div class="column" style="width:40%;">
 <p><strong>Libraries Used</strong></p>
 <ul>
-<li><code>tidyverse</code>: selected the top 30 genes (<code>slice_max()</code>) and plotted all genes (<code>ggplot ()</code>)</li>
+<li><code>tidyverse</code>: selected the top 30 genes (<code>slice_min()</code>) and plotted them (<code>ggplot ()</code>)</li>
 <li><code>ggridges</code>: used to build the ridgeline plot (<code>geom_density_ridges()</code>)</li>
 </ul>
 <p><strong>Plot Interpretation</strong></p>
