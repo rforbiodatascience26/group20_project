@@ -2,7 +2,7 @@
 
 ## Contributions
 
-Dimitra Rigani sxxxx:
+Dimitra Rigani s263484: Descriptive Analysis/Describing a cohort
 
 Eduardo Castro s263517: Ridge plot analysis
 
