@@ -322,7 +322,7 @@ merged_data <- merged_data |>
 Export the augmented data
 
 ```{r}
-write_tsv(x = merged_data, file = "data/02_aug_data.tsv")
+write_tsv(x = merged_data, file = "data/03_aug_data.tsv")
 ```
 
 ## Organization of Data

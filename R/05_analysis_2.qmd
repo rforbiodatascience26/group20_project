@@ -201,7 +201,7 @@ merged_data |>
 ### Export Data
 
 ```{r}
-write_tsv(x = merged_data, file = "../data/02_aug_data.tsv")
+write_tsv(x = merged_data, file = "../data/03_aug_data.tsv")
 ```
 
 ## Analysis of Data
@@ -236,8 +236,9 @@ For each gene, the model estimates the mean expression in naive cells (the inter
 ```{r}
 compare_infected_nested <- compare_infected_nested |> 
   mutate(model_object = map(.x = data,
-                            .f = ~lm(formula = log2_counts ~ IFNg_status,
-                            data = .x)))
+                            .f = ~lm(
+                              formula = log2_counts ~ IFNg_status,
+                              data = .x)))
 ```
 
 We used `tidy()` from broom library to convert each model into a table of estimates, p-values and confidence intervals.
