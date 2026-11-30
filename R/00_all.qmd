@@ -32,19 +32,19 @@ library("ggridges")
 #| eval: false
 download.file(
   url      = "https://zenodo.org/records/259661/files/RNA_cqn_matrix.txt.gz?download=1",
-  destfile = "data/_raw/RNA_cqn_matrix.txt.gz",
+  destfile = "../data/_raw/RNA_cqn_matrix.txt.gz",
   mode     = "wb"
 )
 
 download.file(
   url      = "https://zenodo.org/records/259661/files/RNA_sample_metadata.txt.gz?download=1",
-  destfile = "data/_raw/RNA_sample_metadata.txt.gz",
+  destfile = "../data/_raw/RNA_sample_metadata.txt.gz",
   mode     = "wb"
 )
 
 download.file(
   url      = "https://zenodo.org/records/259661/files/RNA_count_matrix.txt.gz?download=1",
-  destfile = "data/_raw/RNA_count_matrix.txt.gz",
+  destfile = "../data/_raw/RNA_count_matrix.txt.gz",
   mode     = "wb"
 )
 ```
@@ -52,18 +52,18 @@ download.file(
 ```{r}
 
 # sample meta data
-sample_meta <- read_tsv("data/_raw/RNA_sample_metadata.txt.gz", show_col_types = FALSE)
-write_tsv(x = sample_meta, file = "data/01_sample_meta_load.tsv")
+sample_meta <- read_tsv("../data/_raw/RNA_sample_metadata.txt.gz", show_col_types = FALSE)
+write_tsv(x = sample_meta, file = "../data/01_sample_meta_load.tsv")
 
 # counts raw data
-counts_raw_df <- read.delim("data/_raw/RNA_count_matrix.txt.gz", check.names = FALSE) |>
+counts_raw_df <- read.delim("../data/_raw/RNA_count_matrix.txt.gz", check.names = FALSE) |>
   as_tibble(rownames = "gene_id")
-write_tsv(x = counts_raw_df, file = "data/01_counts_raw_df_load.tsv")
+write_tsv(x = counts_raw_df, file = "../data/01_counts_raw_df_load.tsv")
 
 # counts data normalized
-counts_norm_df <- read.delim("data/_raw/RNA_cqn_matrix.txt.gz", check.names = FALSE) |>
+counts_norm_df <- read.delim("../data/_raw/RNA_cqn_matrix.txt.gz", check.names = FALSE) |>
   as_tibble(rownames = "gene_id")
-write_tsv(x = counts_norm_df, file = "data/01_counts_raw_df_load.tsv")
+write_tsv(x = counts_norm_df, file = "../data/01_counts_raw_df_load.tsv")
 ```
 
 ## Data Description
@@ -250,7 +250,7 @@ clean_sample_meta <- clean_sample_meta |>
 Finally, we can export the cleaned sample metadata
 
 ```{r}
-write_tsv(x = clean_sample_meta, file = "data/02_sample_meta_clean.tsv")
+write_tsv(x = clean_sample_meta, file = "../data/02_sample_meta_clean.tsv")
 ```
 
 ### Normalised Counts data
@@ -274,7 +274,7 @@ clean_counts_norm_df <- counts_norm_df |>
 Exporting the clean normalised data
 
 ```{r}
-write_tsv(x = clean_counts_norm_df, file = "data/02_counts_norm_clean.tsv")
+write_tsv(x = clean_counts_norm_df, file = "../data/02_counts_norm_clean.tsv")
 ```
 
 ## Augment Data
@@ -322,7 +322,7 @@ merged_data <- merged_data |>
 Export the augmented data
 
 ```{r}
-write_tsv(x = merged_data, file = "data/02_aug_data.tsv")
+write_tsv(x = merged_data, file = "../data/02_aug_data.tsv")
 ```
 
 ## Organization of Data
