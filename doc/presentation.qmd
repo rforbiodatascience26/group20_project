@@ -440,7 +440,7 @@ We do a multiple testing correction, ajusting the p.values using `p.adjust()`, w
 ::: {.column width="40%"}
 **Libraries Used**
 
--   `tidyverse`: selected the top 30 genes (`slice_min()`) and plotted all genes (`ggplot ()`)
+-   `tidyverse`: selected the top 30 genes (`slice_min()`) and plotted them (`ggplot ()`)
 -   `ggridges`: used to build the ridgeline plot (`geom_density_ridges()`)
 
 **Plot Interpretation**
