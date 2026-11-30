@@ -365,10 +365,10 @@ n_distinct(gene_summary$gene_id)### Descriptive Analysis of Gene Expression
 ## Description Plots
 
 ### Descriptive Analysis of Gene Expression
+
 We wanted to see how gene expression differed across the three experimental conditions. We used the naïve condition as our reference because those cells were neither exposed to IFNγ nor infected with Salmonella. By comparing each condition with the same reference, we could see how large the differences were and how much they varied from gene to gene.
 
-1. Mean Expression Differences Relative to Naïve
-We used the mean normalized log2 expression values already calculated in gene_summary. To see how each gene’s expression differed from the untreated condition, we matched its mean in each experimental condition with its mean in the naïve condition and subtracted the naïve mean. This gave every gene its own baseline and let us compare how much expression differed across the three conditions. Positive values mean higher expression than in naïve, negative values mean lower expression, and zero means the two means were equal.
+1.  Mean Expression Differences Relative to Naïve We used the mean normalized log2 expression values already calculated in gene_summary. To see how each gene’s expression differed from the untreated condition, we matched its mean in each experimental condition with its mean in the naïve condition and subtracted the naïve mean. This gave every gene its own baseline and let us compare how much expression differed across the three conditions. Positive values mean higher expression than in naïve, negative values mean lower expression, and zero means the two means were equal.
 
 ```{r}
 expression_changes <- gene_summary |>
@@ -387,8 +387,7 @@ expression_changes <- gene_summary |>
   mutate(expression_change = condition_mean - naive)
 ```
 
-2. Distribution of Gene Expression Differences
-We drew one histogram for each experimental condition. The horizontal axis shows the difference in mean expression from naïve. Each bar counts how many genes had a difference within that range. Taller bars show where more genes are grouped, and a wider histogram shows that the differences are more spread out across genes.
+2.  Distribution of Gene Expression Differences We drew one histogram for each experimental condition. The horizontal axis shows the difference in mean expression from naïve. Each bar counts how many genes had a difference within that range. Taller bars show where more genes are grouped, and a wider histogram shows that the differences are more spread out across genes.
 
 ```{r}
 plot_expression <- expression_changes |>
@@ -717,6 +716,8 @@ estimates_control |>
 
 ### 3. Ridge Plot
 
+We will now select the top 30 upregulated and downregulated genes, pooled across all donors, selected from the primed vs naive comparison in **infected** cells.
+
 ```{r}
 n_genes <- 30
 
@@ -727,6 +728,8 @@ top_genes <- estimates_infected |>
   ungroup() |>
   select(gene_id, sign)
 ```
+
+Plotting using ggridges:
 
 ```{r}
 plot_data <- merged_data |>
