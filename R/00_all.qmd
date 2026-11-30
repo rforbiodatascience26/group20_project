@@ -398,7 +398,9 @@ All four columns of the table are identical and this is happening due to the fac
 
 We wanted to see how gene expression differed across the three experimental conditions. We used the naïve condition as our reference because those cells were neither exposed to IFNγ nor infected with Salmonella. By comparing each condition with the same reference, we could see how large the differences were and how much they varied from gene to gene.
 
-1.  Mean Expression Differences Relative to Naïve We used the mean normalized log2 expression values already calculated in gene_summary. To see how each gene’s expression differed from the untreated condition, we matched its mean in each experimental condition with its mean in the naïve condition and subtracted the naïve mean. This gave every gene its own baseline and let us compare how much expression differed across the three conditions. Positive values mean higher expression than in naïve, negative values mean lower expression, and zero means the two means were equal.
+1.  **Mean Expression Differences Relative to Naïve**
+
+    We used the mean normalized log2 expression values already calculated in gene_summary. To see how each gene’s expression differed from the untreated condition, we matched its mean in each experimental condition with its mean in the naïve condition and subtracted the naïve mean. This gave every gene its own baseline and let us compare how much expression differed across the three conditions. Positive values mean higher expression than in naïve, negative values mean lower expression, and zero means the two means were equal.
 
 ```{r}
 expression_changes <- gene_summary |>
@@ -417,7 +419,9 @@ expression_changes <- gene_summary |>
   mutate(expression_change = condition_mean - naive)
 ```
 
-2.  Distribution of Gene Expression Differences We drew one histogram for each experimental condition. The horizontal axis shows the difference in mean expression from naïve. Each bar counts how many genes had a difference within that range. Taller bars show where more genes are grouped, and a wider histogram shows that the differences are more spread out across genes.
+2.  **Distribution of Gene Expression Differences**
+
+    We drew one histogram for each experimental condition. The horizontal axis shows the difference in mean expression from naïve. Each bar counts how many genes had a difference within that range. Taller bars show where more genes are grouped, and a wider histogram shows that the differences are more spread out across genes.
 
 ```{r}
 plot_expression <- expression_changes |>
@@ -449,7 +453,7 @@ plot_expression <- expression_changes |>
 plot_expression
 ```
 
-Results
+**Results**
 
 In all three histograms, the tallest bars were close to zero. The IFNγ condition had the narrowest peak, with differences clustered close to zero. The differences were more spread out in the SL1344 condition. The combined IFNγ and SL1344 condition had the widest spread around its peak.
 
