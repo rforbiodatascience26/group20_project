@@ -200,7 +200,7 @@ merged_data |>
 ### Export Data
 
 ```{r}
-write_tsv(x = merged_data, file = "../data/02_aug_data.tsv")
+write_tsv(x = merged_data, file = "../data/03_aug_data.tsv")
 ```
 
 ## Analysis of Data - PCA Plot
