@@ -4,7 +4,7 @@
 
 Dimitra Rigani sxxxx:
 
-Eduardo Castro sxxxx:
+Eduardo Castro s263517: Ridge plot analysis
 
 Joana Andrade s263485: Data Preparation and Differential Expression analysis
 
