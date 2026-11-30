@@ -14,7 +14,7 @@ Maria Skompri s263506: Descriptive analysis of gene expression/ Descriptive plot
 
 ## Link to the final project presentation:
 
-<https://teaching.healthtech.dtu.dk/22100/rstudio5/files/r_for_bio_data_science/project/group20_project/doc/presentation.html#/title-slide>
+<https://raw.githack.com/rforbiodatascience26/group20_project/main/doc/presentation.html>
 
 ## Data retrieval instructions
 
