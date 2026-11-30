@@ -271,9 +271,12 @@ plot_expression <- expression_changes |>
   theme(
     legend.position = "none",
     plot.title.position = "plot",
-    plot.title = element_text(hjust = 0.5),
+    plot.title = element_text(hjust = 0.5, size = 16),
     plot.caption.position = "plot",
-    plot.caption = element_text(hjust = 0.5)
+    plot.caption = element_text(hjust = 0.5, size = 10),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 14),
+    strip.text = element_text(size = 14)
   )
 
 plot_expression
@@ -290,7 +293,7 @@ In all three histograms, the tallest bars were close to zero. The IFNγ conditio
 ggsave(
   filename = "../results/04_key_plot_1.png",
   plot     = plot_expression,
-  width    = 10,
+  width    = 8,
   height   = 5,
   dpi      = 300
 )

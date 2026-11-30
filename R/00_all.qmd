@@ -434,12 +434,16 @@ plot_expression <- expression_changes |>
     )
   ) +
   theme_minimal() +
+  
   theme(
     legend.position = "none",
     plot.title.position = "plot",
-    plot.title = element_text(hjust = 0.5),
+    plot.title = element_text(hjust = 0.5, size = 16),
     plot.caption.position = "plot",
-    plot.caption = element_text(hjust = 0.5)
+    plot.caption = element_text(hjust = 0.5, size = 10),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 14),
+    strip.text = element_text(size = 14)
   )
 
 plot_expression
