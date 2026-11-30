@@ -14,7 +14,7 @@ Maria Skompri s263506 (mariaskompri): Descriptive analysis of gene expression/ D
 
 ## Link to the final project presentation:
 
-<https://raw.githack.com/rforbiodatascience26/group20_project/main/doc/presentation.html>
+<https://raw.githack.com/rforbiodatascience26/group_20_project/main/doc/presentation.html>
 
 ## Data retrieval instructions
 
